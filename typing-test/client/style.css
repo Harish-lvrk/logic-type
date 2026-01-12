@@ -815,82 +815,115 @@ body {
   grid-template-columns: 350px 1fr;
   gap: 30px;
   height: calc(100vh - 150px);
-  /* Fit screen */
 }
 
-.library-setup-pane {
+.library-setup-pane,
+.library-explorer-pane {
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  padding: 24px;
+  border-radius: 12px;
   display: flex;
   flex-direction: column;
   gap: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.library-container h3 {
+  color: var(--primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .input-title {
-  background: var(--bg-sidebar);
-  border: 1px solid var(--surface-hover);
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
   color: var(--text-main);
-  padding: 12px;
+  padding: 14px;
   border-radius: 8px;
   font-family: inherit;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.input-title:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(226, 183, 20, 0.1);
 }
 
 .custom-text-setup textarea,
 #customTextInput {
   flex: 1;
-  background: var(--bg-sidebar);
-  border: 1px solid var(--surface-hover);
-  color: var(--text-muted);
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  /* Brighter text by default */
   font-family: 'JetBrains Mono', monospace;
   padding: 16px;
   border-radius: 8px;
   resize: none;
+  font-size: 0.9rem;
 }
 
 #customTextInput:focus {
   border-color: var(--primary);
-  color: var(--text-main);
   outline: none;
 }
 
 .folder-select {
   width: 100%;
-  background: var(--bg-sidebar);
-  border: 1px solid var(--surface-hover);
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
   color: var(--text-main);
-  padding: 10px;
+  padding: 12px;
   border-radius: 8px;
+  cursor: pointer;
 }
 
 .library-explorer-pane {
-  background: var(--bg-sidebar);
-  border-radius: 12px;
-  padding: 20px;
   overflow-y: auto;
 }
 
 .folder-item {
-  margin-bottom: 8px;
+  margin-bottom: 12px;
+  background: var(--bg-dark);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.folder-item:hover {
+  border-color: var(--glass-border);
 }
 
 .folder-header {
-  padding: 10px;
+  padding: 12px 16px;
   cursor: pointer;
-  border-radius: 6px;
   display: flex;
   justify-content: space-between;
-  color: var(--text-muted);
+  align-items: center;
+  color: var(--text-main);
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.02);
 }
 
 .folder-header:hover {
-  background: var(--surface-hover);
-  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--primary);
 }
 
 .file-list {
-  padding-left: 10px;
-  border-left: 2px solid var(--surface-hover);
-  margin-left: 10px;
-  margin-top: 4px;
+  padding: 0;
+  border-top: 1px solid var(--glass-border);
   display: none;
+  background: rgba(0, 0, 0, 0.1);
 }
 
 .folder-item.open .file-list {
@@ -965,26 +998,32 @@ body {
 .file-item {
   padding: 12px 16px;
   /* Larger hit area */
-  font-size: 1rem;
-  color: var(--text-muted);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  /* Brighter */
   display: flex;
   justify-content: space-between;
   align-items: center;
   border-radius: 6px;
-  margin-bottom: 4px;
-  border: 1px solid transparent;
+  margin-bottom: 8px;
+  /* Spacing */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  /* Subtle border */
+  background: rgba(255, 255, 255, 0.02);
+  /* Slight fill */
+  transition: all 0.2s;
 }
 
 .file-item:hover {
-  color: var(--text-main);
-  background: var(--surface);
-  border-color: var(--surface-hover);
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--glass-border);
+  transform: translateX(2px);
 }
 
 /* File Item Actions */
 .file-actions {
-  opacity: 0.4;
-  /* Visible but dimmed default */
+  opacity: 0.9;
+  /* More visible by default */
   transition: opacity 0.2s;
   display: flex;
   gap: 8px;
@@ -997,14 +1036,15 @@ body {
 .file-play-btn,
 .file-edit-btn,
 .file-del-btn {
-  font-size: 0.8rem;
-  padding: 6px 12px;
-  /* Larger buttons */
+  font-size: 0.75rem;
+  padding: 6px 10px;
   border-radius: 4px;
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
-  font-weight: 500;
-  transition: transform 0.1s;
+  font-weight: 600;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .file-play-btn:active,

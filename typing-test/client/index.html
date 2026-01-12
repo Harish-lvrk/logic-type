@@ -4,9 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Typing Speed Test - Test Your Skills</title>
-    <meta name="description"
-        content="Test your typing speed and accuracy with our professional typing test. Get real-time WPM and accuracy scores.">
+    <title>LogicType - Master Code & Language</title>
+    <meta name="description" content="Master English, Algorithms, and Code syntax through immersive typing practice.">
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -16,25 +15,25 @@
         <nav class="sidebar">
             <div class="logo">
                 <span class="logo-icon">⚡</span>
-                <span class="logo-text">TypeMaster</span>
+                <span class="logo-text">LogicType</span>
             </div>
 
             <ul class="nav-links">
                 <li class="nav-item active" data-view="dashboard">
                     <span class="nav-icon">🏠</span>
-                    <span class="nav-text">Dashboard</span>
+                    <span class="nav-text">Hub</span>
                 </li>
                 <li class="nav-item" data-view="english-practice">
                     <span class="nav-icon">📚</span>
-                    <span class="nav-text">Learn English</span>
+                    <span class="nav-text">Language</span>
                 </li>
                 <li class="nav-item" data-view="typing-practice">
                     <span class="nav-icon">⌨️</span>
-                    <span class="nav-text">Typing Practice</span>
+                    <span class="nav-text">Speed Drills</span>
                 </li>
                 <li class="nav-item" data-view="custom-text">
-                    <span class="nav-icon">✏️</span>
-                    <span class="nav-text">Custom Text</span>
+                    <span class="nav-icon">📁</span>
+                    <span class="nav-text">Custom Library</span>
                 </li>
             </ul>
 
@@ -67,21 +66,21 @@
                 <div class="dashboard-grid">
                     <div class="mode-card" onclick="navigateTo('english-practice')">
                         <div class="card-icon">📚</div>
-                        <h3>Learn English</h3>
+                        <h3>Language Flow</h3>
                         <p>Master English through structured typing lessons.</p>
                         <button class="btn btn-sm">Start Learning</button>
                     </div>
                     <div class="mode-card" onclick="navigateTo('typing-practice')">
                         <div class="card-icon">⚡</div>
-                        <h3>Speed Test</h3>
+                        <h3>Speed Drills</h3>
                         <p>Test your raw typing speed with random texts.</p>
                         <button class="btn btn-sm">Take Test</button>
                     </div>
                     <div class="mode-card" onclick="navigateTo('custom-text')">
-                        <div class="card-icon">✏️</div>
-                        <h3>Custom Text</h3>
-                        <p>Practice with your own content.</p>
-                        <button class="btn btn-sm">Create</button>
+                        <div class="card-icon">📁</div>
+                        <h3>Custom Library</h3>
+                        <p>Create and practice your own content folders.</p>
+                        <button class="btn btn-sm">Manage Library</button>
                     </div>
                 </div>
 
@@ -196,14 +195,14 @@
             <section id="custom-text" class="view-section hidden">
                 <div class="library-container">
                     <div class="library-setup-pane">
-                        <h3>📝 New Practice File</h3>
-                        <input type="text" id="customFileName" placeholder="File Name (e.g. loops.js)"
+                        <h3>➕ Add New File</h3>
+                        <input type="text" id="customFileName" placeholder="File Name (e.g. Loop Practice)"
                             class="input-title">
-                        <textarea id="customTextInput" placeholder="Paste your code here..."></textarea>
+                        <textarea id="customTextInput" placeholder="Paste your content here..."></textarea>
 
                         <div class="save-actions">
                             <select id="folderSelect" class="folder-select">
-                                <option value="">Select Lesson Folder...</option>
+                                <option value="">Select Folder...</option>
                                 <!-- Injected -->
                             </select>
                             <button id="createFolderBtn" class="btn btn-sm btn-outline">+ New Folder</button>
@@ -216,7 +215,7 @@
                     </div>
 
                     <div class="library-explorer-pane">
-                        <h3>📚 My Library</h3>
+                        <h3>📁 My Custom Library</h3>
                         <div id="libraryExplorer" class="library-explorer">
                             <div class="loading-spinner">Loading Library...</div>
                         </div>
