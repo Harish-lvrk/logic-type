@@ -27,7 +27,7 @@ Most typing tools are generic. They give you random words.
 1.  **Clone** the repository.
 2.  **Navigate** to the server directory:
     ```bash
-    cd typing-test/server
+    cd server
     ```
 3.  **Install Dependencies**:
     ```bash
