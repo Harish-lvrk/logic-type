@@ -37,11 +37,36 @@
   --sidebar-width: 250px;
 }
 
-/* Global Reset */
+/* Global Reset & Scrollbar */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-hover);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-hover) var(--bg-dark);
 }
 
 body {
@@ -50,6 +75,10 @@ body {
   color: var(--text-main);
   height: 100vh;
   overflow: hidden;
+  font-size: 16px;
+  /* Standard Web Size */
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* App Layout */
@@ -68,6 +97,19 @@ body {
   padding: 30px;
   flex-shrink: 0;
   /* Prevent shrink */
+  transition: margin-left 0.3s ease, width 0.3s ease, padding 0.3s ease;
+  overflow: hidden;
+}
+
+.sidebar.hidden {
+  width: 0;
+  padding: 30px 0;
+  /* Keep vertical padding if needed, or 0 */
+  margin-left: -30px;
+  /* Pull it out if width alone isn't enough or use display:none (no anim) */
+  /* Better for animation: */
+  margin-left: -250px;
+  padding: 0;
 }
 
 .logo {
@@ -293,35 +335,126 @@ body {
 }
 
 /* Buttons */
-.btn {
-  padding: 10px 24px;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  border: none;
+/* Button Base */
+button {
   cursor: pointer;
-  font-size: 0.9rem;
+  border: none;
   font-family: 'Outfit', sans-serif;
-  transition: all 0.2s;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
 
+button:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--bg-dark);
+  padding: 12px 30px;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  box-shadow: 0 4px 14px rgba(226, 183, 20, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(226, 183, 20, 0.35);
+  background-color: #f0c41b;
+  /* Brighter gold */
+}
+
+.btn-secondary {
+  background-color: var(--surface-hover);
+  color: var(--text-main);
+  padding: 12px 30px;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btn-secondary:hover {
+  background-color: #505357;
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+/* Utility / Small Buttons */
 .btn-sm {
   padding: 8px 16px;
   font-size: 0.85rem;
 }
 
-.btn-primary {
-  background: var(--primary);
-  color: var(--bg-dark);
-  /* Contrast text on primary */
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  box-shadow: none;
 }
 
-.btn-primary:hover {
-  opacity: 0.9;
+.btn-outline:hover {
+  background: rgba(226, 183, 20, 0.1);
+  transform: translateY(-1px);
 }
 
-.btn-secondary {
-  background: var(--surface-hover);
+/* Library Layout Fixes */
+.save-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* Tooltip Left Modifier (For right-aligned buttons) */
+[data-tooltip].tooltip-left::after {
+  left: auto;
+  right: 110%;
+  /* Place to the left */
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%) translateX(10px);
+  margin-right: 4px;
+}
+
+[data-tooltip].tooltip-left:hover::after {
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Inputs & Form Elements */
+input,
+select,
+textarea {
+  font-family: inherit;
+  border: 1px solid var(--glass-border);
+  background: var(--surface);
   color: var(--text-main);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(226, 183, 20, 0.1);
+}
+
+/* Custom Select Dropdown Arrow */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23e2b714%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px top 50%;
+  background-size: 10px;
+  padding-right: 32px;
 }
 
 .btn-secondary:hover {
@@ -380,7 +513,12 @@ body {
   display: flex;
   flex-direction: column;
   gap: 0;
-  /* Removed gap, using margins */
+  width: 95%;
+  /* Responsive width */
+  max-width: 1400px;
+  /* Max constraint */
+  margin: 0 auto;
+  /* Center horizontally */
 }
 
 /* Top Stats Bar used during test */
@@ -536,9 +674,8 @@ body {
 .typing-area-wrapper {
   position: relative;
   width: 100%;
-  height: 75vh;
-  /* Further increased for immersive code view */
-  min-height: 600px;
+  height: 55vh;
+  min-height: 450px;
   background: transparent;
   border-radius: 8px;
   overflow: hidden;
@@ -551,11 +688,11 @@ body {
 .line-numbers {
   width: 50px;
   text-align: right;
-  padding: 20px 10px 0 0;
+  padding: 40px 10px 0 0;
   /* Top padding must match text area top padding */
   color: #4a4a4c;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 1.6rem;
+  font-size: 1.1rem;
   line-height: 1.6;
   user-select: none;
   flex-shrink: 0;
@@ -580,7 +717,7 @@ body {
 /* SHARED Font Styles for Input and Display */
 .code-font-style {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 1.6rem;
+  font-size: 1.1rem;
   line-height: 1.6;
   white-space: pre-wrap;
   word-break: break-all;
@@ -597,13 +734,13 @@ body {
   bottom: 0;
   z-index: 1;
   /* Top/Sides 20px, Bottom huge to allow overscroll */
-  padding: 20px 20px 50vh 20px;
+  padding: 40px 20px 50vh 20px;
   color: var(--secondary);
   pointer-events: none;
   overflow: hidden;
 
   font-family: 'JetBrains Mono', monospace;
-  font-size: 1.6rem;
+  font-size: 1.1rem;
   line-height: 1.6;
   white-space: pre-wrap;
   word-break: normal;
@@ -645,7 +782,7 @@ body {
   width: 100%;
   height: 100%;
   /* Match padding */
-  padding: 20px 20px 50vh 20px;
+  padding: 40px 20px 50vh 20px;
 
   background: transparent;
   color: transparent;
@@ -660,8 +797,7 @@ body {
   overflow-x: auto;
 
   font-family: 'JetBrains Mono', monospace;
-  font-size: 1.6rem;
-  font-size: 1.6rem;
+  font-size: 1.1rem;
   line-height: 1.6;
   white-space: pre-wrap;
   word-break: normal;
@@ -811,14 +947,21 @@ body {
 
 /* --- Library / Custom Page --- */
 .library-container {
-  display: grid;
-  grid-template-columns: 350px 1fr;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
   gap: 30px;
-  height: calc(100vh - 150px);
+  max-width: 1400px;
+  width: 95%;
+  /* Ensure it doesn't touch edges */
+  margin: 0 auto;
+  min-height: 600px;
+  height: auto;
 }
 
-.library-setup-pane,
-.library-explorer-pane {
+.library-setup-pane {
+  flex: 0 0 400px;
+  /* Fixed width */
   background: var(--surface);
   border: 1px solid var(--glass-border);
   padding: 24px;
@@ -828,6 +971,21 @@ body {
   gap: 16px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
+
+.library-explorer-pane {
+  flex: 1;
+  /* Grow to fill remaining space */
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  padding: 24px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
 
 .library-container h3 {
   color: var(--primary);
@@ -859,7 +1017,8 @@ body {
 
 .custom-text-setup textarea,
 #customTextInput {
-  flex: 1;
+  height: 400px;
+  /* Fixed height instead of filling screen */
   background: var(--bg-dark);
   border: 1px solid var(--glass-border);
   color: var(--text-main);
@@ -888,6 +1047,10 @@ body {
 
 .library-explorer-pane {
   overflow-y: auto;
+  overflow-x: hidden;
+  /* Hide horizon scroll */
+  padding-right: 4px;
+  /* Space for scrollbar */
 }
 
 /* TREE VIEW STYLING */

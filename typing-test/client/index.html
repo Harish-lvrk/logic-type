@@ -50,7 +50,11 @@
         <main class="main-content">
             <!-- Top Header -->
             <header class="top-bar">
-                <h2 id="pageTitle">Dashboard</h2>
+                <div class="header-left" style="display: flex; align-items: center; gap: 15px;">
+                    <button id="topLeftBackBtn" class="btn-icon hidden" title="Back to Hub"
+                        style="font-size: 1.2rem;">⬅</button>
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
                 <div class="profile-actions">
                     <button id="profileBtn" class="btn-icon">👤</button>
                 </div>
@@ -134,8 +138,11 @@
                             <!-- Stats Toggle -->
                             <div class="stats-toggle">
                                 <label for="showStatsCheck">📊 Stats:</label>
-                                <input type="checkbox" id="showStatsCheck" checked>
+                                <input type="checkbox" id="showStatsCheck">
                             </div>
+                            <!-- Exit Button -->
+                            <button id="exitPracticeBtn" class="btn-icon" title="Exit Practice"
+                                style="color: var(--error); margin-left:10px;">✕</button>
                         </div>
                     </div>
 
@@ -167,7 +174,7 @@
                         </div>
 
                         <!-- Right: Stats Sidebar (Fixed width, Toggleable) -->
-                        <aside class="stats-sidebar" id="statsSidebar">
+                        <aside class="stats-sidebar hidden" id="statsSidebar">
                             <div class="stat-item">
                                 <span class="label">Time</span>
                                 <span class="val" id="timer">0</span>

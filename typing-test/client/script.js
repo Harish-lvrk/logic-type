@@ -138,6 +138,17 @@ function navigateTo(viewId) {
         sec.id === viewId ? sec.classList.remove('hidden') : sec.classList.add('hidden');
     });
 
+    const sidebar = document.querySelector('.sidebar');
+    const backBtn = document.getElementById('topLeftBackBtn');
+
+    if (viewId === 'typing-practice') {
+        sidebar.classList.add('hidden');
+        if (backBtn) backBtn.classList.remove('hidden');
+    } else {
+        sidebar.classList.remove('hidden');
+        if (backBtn) backBtn.classList.add('hidden');
+    }
+
     // View specific init
     if (viewId === 'typing-practice' && state.app.mode !== 'english' && state.app.mode !== 'custom') {
         prepareTest(getRandomText(), 'random');
@@ -197,7 +208,7 @@ function prepareTest(text, mode) {
     updateTimerDisplay();
 }
 
-function handleInput() {
+function handleInput(e) {
     if (!state.app.isTestReady) return;
 
     // Auto-Resume if paused
@@ -214,10 +225,41 @@ function handleInput() {
     const input = els.userInput.value;
     const target = state.app.currentText;
 
+    // --- Cumulative Error Tracking ---
+    // Only track if we have an event (avoid double counting on synthetic calls)
+    if (e && (e.inputType === 'insertText' || e.inputType === 'insertLineBreak')) {
+        const txt = e.data || (e.inputType === 'insertLineBreak' ? '\n' : '');
+        if (txt) {
+            // Determine where the text was inserted. 
+            // In standard typing, it's at the cursor position (which is now after the text).
+            // But we can simplify: Just assume append for typing tests? 
+            // No, user might edit middle. But for typing test, usually append.
+            // Let's rely on diffing length or just input.length?
+            // Actually, simplest consistent way: 
+            // Compare the LAST N characters of input with Target?
+            // No, just increment Typed count. Use strict comparison on the newly typed char.
+            // But getting the exact index is hard if they move cursor. 
+            // Assumption: User types at the END.
+
+            const insertIndex = els.userInput.selectionEnd - txt.length;
+            state.app.history.typed += txt.length;
+
+            // Check if these specific new chars are errors
+            for (let k = 0; k < txt.length; k++) {
+                const charIndex = insertIndex + k;
+                if (charIndex < target.length && txt[k] !== target[charIndex]) {
+                    state.app.history.errors++;
+                } else if (charIndex >= target.length) {
+                    state.app.history.errors++; // Extra chars are errors
+                }
+            }
+        }
+    }
+
     let errors = 0;
     let correct = 0;
 
-    // Diff Logic
+    // Diff Logic (Visuals)
     for (let i = 0; i < target.length; i++) {
         const charSpan = document.getElementById(`char-${i}`);
         const typedChar = input[i];
@@ -241,11 +283,19 @@ function handleInput() {
 
     state.app.typedChars = input.length;
     state.app.correctChars = correct;
-    state.app.errors = errors;
+    state.app.errors = errors; // Current visual errors
     els.errors.textContent = errors;
 
-    // Accuracy
-    const acc = state.app.typedChars === 0 ? 100 : Math.round((correct / state.app.typedChars) * 100);
+    // Accuracy (Cumulative)
+    // If we haven't typed anything logically, 100%. 
+    const hTyped = state.app.history?.typed || 0;
+    const hErrors = state.app.history?.errors || 0;
+
+    // Fallback: If history is 0 (legacy/reset), use visual stats
+    const acc = hTyped === 0
+        ? 100
+        : Math.max(0, Math.round(((hTyped - hErrors) / hTyped) * 100));
+
     els.accuracy.textContent = acc;
 
     // Auto-Scroll (Keep active line in view - Typewriter Mode)
@@ -413,9 +463,9 @@ function renderLibrary(roots) {
                      <span class="folder-name">📁 ${folder.name}</span>
                 </div>
                 <div class="folder-actions">
-                     <button class="btn-xs add-subfolder-btn" data-tooltip="Create subfolder in '${folder.name}'">➕</button>
-                    <button class="btn-xs rename-folder-btn" data-tooltip="Rename '${folder.name}'">✏️</button>
-                    <button class="btn-xs delete-folder-btn" data-tooltip="Delete '${folder.name}'">🗑️</button>
+                    <button class="btn-xs add-subfolder-btn tooltip-left" data-tooltip="Create subfolder in '${folder.name}'">➕</button>
+                    <button class="btn-xs rename-folder-btn tooltip-left" data-tooltip="Rename '${folder.name}'">✏️</button>
+                    <button class="btn-xs delete-folder-btn tooltip-left" data-tooltip="Delete '${folder.name}'">🗑️</button>
                 </div>
             </div>
             <div class="subfolder-container"></div>
@@ -741,9 +791,33 @@ function setupEventListeners() {
         }
     });
 
-    // Modal
+    // Modals
     els.tryAgainBtn.addEventListener('click', () => { els.resultsModal.classList.add('hidden'); prepareTest(state.app.currentText, state.app.mode); });
     els.homeBtn.addEventListener('click', () => { els.resultsModal.classList.add('hidden'); navigateTo('dashboard'); });
+
+    // Exit Logic (Shared) - Re-added
+    const handleExit = () => {
+        try {
+            const previousMode = state.app.mode;
+            resetTestState();
+
+            // Context-Aware Back
+            if (previousMode === 'custom') {
+                navigateTo('custom-text'); // Back to Library
+                fetchFolders(); // Refresh list to be safe
+            } else {
+                navigateTo('dashboard'); // Back to Home
+            }
+        } catch (e) { console.error("Exit Error:", e); navigateTo('dashboard'); }
+    };
+
+    // Exit Button (Toolbar X)
+    const exitBtn = document.getElementById('exitPracticeBtn');
+    if (exitBtn) exitBtn.addEventListener('click', handleExit);
+
+    // Top Left Back Button
+    const backBtn = document.getElementById('topLeftBackBtn');
+    if (backBtn) backBtn.addEventListener('click', handleExit);
 }
 
 /* --- Helpers --- */
@@ -811,6 +885,9 @@ function resetTestState() {
     state.app.timerStarted = false;
     state.app.typedChars = 0;
     state.app.errors = 0;
+    // New Cumulative Tracking
+    state.app.history = { typed: 0, errors: 0 };
+
     els.wpm.textContent = '0';
     els.progressBar.style.width = '0%';
     document.body.classList.remove('focus-mode'); // Exit Focus Mode
