@@ -28,8 +28,14 @@ function createTables() {
         db.run(`CREATE TABLE IF NOT EXISTS folders (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             name TEXT NOT NULL,
+            parent_id INTEGER,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         )`);
+
+        // Migration for existing tables
+        db.run("ALTER TABLE folders ADD COLUMN parent_id INTEGER", (err) => {
+            // Ignore error if column already exists
+        });
 
         // Files (Snippets) linked to folders
         db.run(`CREATE TABLE IF NOT EXISTS files (
@@ -62,12 +68,12 @@ app.get('/api/folders', (req, res) => {
 });
 
 app.post('/api/folders', (req, res) => {
-    const { name } = req.body;
+    const { name, parent_id } = req.body;
     if (!name) return res.status(400).json({ error: "Name required" });
 
-    db.run("INSERT INTO folders (name) VALUES (?)", [name], function (err) {
+    db.run("INSERT INTO folders (name, parent_id) VALUES (?, ?)", [name, parent_id || null], function (err) {
         if (err) return res.status(500).json({ error: err.message });
-        res.json({ id: this.lastID, name });
+        res.json({ id: this.lastID, name, parent_id });
     });
 });
 

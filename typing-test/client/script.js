@@ -358,61 +358,164 @@ function updateTimerDisplay() {
 
 /* --- Library / API --- */
 async function fetchFolders() {
-    els.libraryExplorer.innerHTML = 'Loading...';
+    els.libraryExplorer.innerHTML = '<div class="loading-spinner">Loading Library...</div>';
     try {
         const res = await fetch(`${API_URL}/folders`);
         const json = await res.json();
 
-        // Update Select
-        els.folderSelect.innerHTML = '<option value="">Select Lesson Folder...</option>';
-        json.data.forEach(f => {
-            const opt = document.createElement('option');
-            opt.value = f.id;
-            opt.textContent = f.name;
-            els.folderSelect.appendChild(opt);
+        // Build Tree
+        const flatFolders = json.data;
+        const folderMap = new Map();
+        const roots = [];
+
+        flatFolders.forEach(f => {
+            f.children = [];
+            folderMap.set(f.id, f);
         });
 
-        // Update Explorer
-        renderLibrary(json.data);
+        flatFolders.forEach(f => {
+            if (f.parent_id && folderMap.has(f.parent_id)) {
+                folderMap.get(f.parent_id).children.push(f);
+            } else {
+                roots.push(f);
+            }
+        });
+
+        // Update Select (Indented)
+        els.folderSelect.innerHTML = '<option value="">Select Folder...</option>';
+        const addOptions = (list, depth = 0) => {
+            list.forEach(f => {
+                const opt = document.createElement('option');
+                opt.value = f.id;
+                opt.textContent = '— '.repeat(depth) + f.name;
+                els.folderSelect.appendChild(opt);
+                if (f.children.length > 0) addOptions(f.children, depth + 1);
+            });
+        };
+        addOptions(roots);
+
+        // Update Explorer (Recursive)
+        renderLibrary(roots);
     } catch (e) { console.error(e); }
 }
 
-async function renderLibrary(folders) {
+function renderLibrary(roots) {
     els.libraryExplorer.innerHTML = '';
 
-    for (const folder of folders) {
+    // Recursive Render
+    const renderFolder = (folder, container) => {
         const fDiv = document.createElement('div');
         fDiv.className = 'folder-item';
+        // HTML: Tree View Structure + Tooltips
         fDiv.innerHTML = `
             <div class="folder-header">
-                <span class="folder-title">📁 ${folder.name}</span>
+                <div class="folder-title">
+                     <span class="folder-name">📁 ${folder.name}</span>
+                </div>
                 <div class="folder-actions">
-                    <button class="btn-xs rename-folder-btn" title="Rename">✏️</button>
-                    <button class="btn-xs delete-folder-btn" title="Delete">🗑️</button>
+                     <button class="btn-xs add-subfolder-btn" data-tooltip="Create subfolder in '${folder.name}'">➕</button>
+                    <button class="btn-xs rename-folder-btn" data-tooltip="Rename '${folder.name}'">✏️</button>
+                    <button class="btn-xs delete-folder-btn" data-tooltip="Delete '${folder.name}'">🗑️</button>
                 </div>
             </div>
-            <div class="file-list" id="files-${folder.id}">Loading...</div>
+            <div class="subfolder-container"></div>
+            <div class="file-list" id="files-${folder.id}"></div>
         `;
 
-        // Toggle Open
-        fDiv.querySelector('.folder-title').onclick = () => {
+        // Interactive Logic
+        const header = fDiv.querySelector('.folder-header');
+        const subContainer = fDiv.querySelector('.subfolder-container');
+
+        const toggle = () => {
             fDiv.classList.toggle('open');
             if (fDiv.classList.contains('open')) fetchFiles(folder.id);
         };
 
-        // Actions
+        header.onclick = (e) => {
+            // Ignore button clicks
+            if (e.target.closest('button')) return;
+            toggle();
+        };
+
+        // Button Actions
+        fDiv.querySelector('.add-subfolder-btn').onclick = async (e) => {
+            e.stopPropagation();
+            const name = prompt(`Create subfolder in "${folder.name}":`);
+            if (name) createFolder(name, folder.id);
+        };
         fDiv.querySelector('.rename-folder-btn').onclick = (e) => {
             e.stopPropagation();
             const newName = prompt("Rename Folder:", folder.name);
             if (newName && newName !== folder.name) updateFolder(folder.id, newName);
         };
-
         fDiv.querySelector('.delete-folder-btn').onclick = (e) => {
             e.stopPropagation();
-            if (confirm(`Delete folder "${folder.name}" and all its files?`)) deleteFolder(folder.id);
+            if (confirm(`Delete folder "${folder.name}"?`)) deleteFolder(folder.id);
         };
 
-        els.libraryExplorer.appendChild(fDiv);
+        container.appendChild(fDiv);
+
+        // Recursion
+        if (folder.children && folder.children.length > 0) {
+            folder.children.forEach(child => renderFolder(child, subContainer));
+        }
+    };
+
+    roots.forEach(root => renderFolder(root, els.libraryExplorer));
+}
+
+// Updated Helper for Render (Internal)
+function renderFolderItemRecursive(folder, container) {
+    const fDiv = document.createElement('div');
+    fDiv.className = 'folder-item';
+
+    fDiv.innerHTML = `
+        <div class="folder-header">
+            <span class="folder-title">📁 ${folder.name}</span>
+            <div class="folder-actions">
+                    <button class="btn-xs add-subfolder-btn" title="New Subfolder">➕</button>
+                <button class="btn-xs rename-folder-btn" title="Rename">✏️</button>
+                <button class="btn-xs delete-folder-btn" title="Delete">🗑️</button>
+            </div>
+        </div>
+        <div class="subfolders-list" style="padding-left: 20px; border-left: 1px solid var(--glass-border); display: none;"></div>
+        <div class="file-list" id="files-${folder.id}">Loading...</div>
+    `;
+
+    // Toggle Logic
+    const toggle = () => {
+        fDiv.classList.toggle('open');
+        const subList = fDiv.querySelector('.subfolders-list');
+        subList.style.display = fDiv.classList.contains('open') ? 'block' : 'none';
+
+        if (fDiv.classList.contains('open')) {
+            fetchFiles(folder.id);
+        }
+    };
+    fDiv.querySelector('.folder-title').onclick = (e) => { e.stopPropagation(); toggle(); };
+
+    // Actions
+    fDiv.querySelector('.add-subfolder-btn').onclick = (e) => {
+        e.stopPropagation();
+        const name = prompt(`New subfolder in "${folder.name}":`);
+        if (name) createFolder(name, folder.id);
+    };
+    fDiv.querySelector('.rename-folder-btn').onclick = (e) => {
+        e.stopPropagation();
+        const newName = prompt("Rename:", folder.name);
+        if (newName) updateFolder(folder.id, newName);
+    };
+    fDiv.querySelector('.delete-folder-btn').onclick = (e) => {
+        e.stopPropagation();
+        if (confirm("Delete this folder?")) deleteFolder(folder.id);
+    };
+
+    container.appendChild(fDiv);
+
+    // Recursion
+    const subContainer = fDiv.querySelector('.subfolders-list');
+    if (folder.children) {
+        folder.children.forEach(c => renderFolderItemRecursive(c, subContainer));
     }
 }
 
@@ -568,26 +671,9 @@ function setupEventListeners() {
         }
     });
 
-    els.createFolderBtn.addEventListener('click', async () => {
+    els.createFolderBtn.addEventListener('click', () => {
         const name = prompt("Enter Folder Name:");
-        if (name) {
-            try {
-                const res = await fetch(`${API_URL}/folders`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name })
-                });
-                const json = await res.json();
-
-                // Refresh list and SELECT the new folder
-                await fetchFolders(); // This repopulates the options
-                els.folderSelect.value = json.id; // Auto-select
-                showToast(`Folder "${name}" created!`);
-            } catch (e) {
-                console.error(e);
-                showToast("Error creating folder", "error");
-            }
-        }
+        if (name) createFolder(name);
     });
 
     els.saveFileBtn.addEventListener('click', async () => {
@@ -755,6 +841,25 @@ function showToast(message, type = 'success') {
         toast.style.transform = 'translateY(10px)';
         setTimeout(() => toast.remove(), 300);
     }, 3000);
+}
+
+async function createFolder(name, parentId = null) {
+    try {
+        const res = await fetch(`${API_URL}/folders`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, parent_id: parentId })
+        });
+        const json = await res.json();
+
+        await fetchFolders(); // Refresh
+        if (!parentId) els.folderSelect.value = json.id; // Select if root
+
+        showToast(`Folder "${name}" created!`);
+    } catch (e) {
+        console.error(e);
+        showToast("Error creating folder", "error");
+    }
 }
 
 init();
