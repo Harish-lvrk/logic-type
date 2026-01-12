@@ -103,13 +103,10 @@ body {
 
 .sidebar.hidden {
   width: 0;
-  padding: 30px 0;
-  /* Keep vertical padding if needed, or 0 */
-  margin-left: -30px;
-  /* Pull it out if width alone isn't enough or use display:none (no anim) */
-  /* Better for animation: */
-  margin-left: -250px;
   padding: 0;
+  margin-left: 0;
+  /* Just collapse width */
+  overflow: hidden;
 }
 
 .logo {
@@ -247,6 +244,13 @@ body {
   margin: 0 auto;
   width: 100%;
   animation: fadeIn 0.3s ease;
+}
+
+#typing-practice.view-section {
+  max-width: 100%;
+  /* Let inner container control width */
+  padding: 0 20px;
+  /* Less padding for immersive feel */
 }
 
 .view-section.hidden {
@@ -515,8 +519,8 @@ select {
   gap: 0;
   width: 95%;
   /* Responsive width */
-  max-width: 1400px;
-  /* Max constraint */
+  max-width: 950px;
+  /* Narrower Constraint (Vertical Focus) */
   margin: 0 auto;
   /* Center horizontally */
 }
@@ -674,8 +678,8 @@ select {
 .typing-area-wrapper {
   position: relative;
   width: 100%;
-  height: 55vh;
-  min-height: 450px;
+  height: 65vh;
+  min-height: 500px;
   background: transparent;
   border-radius: 8px;
   overflow: hidden;
@@ -830,13 +834,13 @@ select {
 
 /* Split Mode Display - Adjusted Padding */
 .typing-area-wrapper.split-view .text-display {
-  /* Reduce bottom padding in split mode, but keep enough to scroll comfortably */
-  padding: 20px 20px 150px 20px;
+  /* Reduce bottom padding in split mode to maximize visible content */
+  padding: 20px 20px 60px 20px;
 }
 
 /* Split Mode Input - Adjusted Padding */
 .typing-area-wrapper.split-view .typing-input {
-  padding: 20px 20px 150px 20px;
+  padding: 20px 20px 60px 20px;
 }
 
 /* Scrollbar Thumb */
