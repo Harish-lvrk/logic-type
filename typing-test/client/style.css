@@ -1,0 +1,1057 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+/* CSS Variables for Theming */
+:root {
+  /* Core Colors (Typing.com / MonkeyType Inspired) */
+  --bg-dark: #323437;
+  /* Main Background - Dark Grey */
+  --bg-sidebar: #2c2e31;
+  /* Slightly darker sidebar */
+  --surface: #2c2e31;
+  /* Card/Container Background */
+  --surface-hover: #45474a;
+
+  --primary: #e2b714;
+  /* Mustard Yellow (Classic Typing Theme) - Good contrast on dark */
+  --secondary: #646669;
+  /* Muted Text / Inactive */
+
+  --text-main: #d1d0c5;
+  /* Off-white text */
+  --text-muted: #646669;
+  /* Muted text */
+
+  --error: #ca4754;
+  /* Soft Red */
+  --success: #d1d0c5;
+  /* Success is often just the normal text color in these minimalist themes, or #d1d0c5 */
+
+  --caret-color: #e2b714;
+
+  /* Spacing & Borders */
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --radius-lg: 12px;
+  --radius-sm: 6px;
+
+  --sidebar-width: 250px;
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* App Layout */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  flex-shrink: 0;
+  /* Prevent shrink */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 50px;
+  color: var(--text-main);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.logo-icon {
+  color: var(--primary);
+  font-size: 1.8rem;
+}
+
+.nav-links {
+  list-style: none;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 16px;
+  margin-bottom: 4px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+  background: var(--surface-hover);
+  color: var(--text-main);
+}
+
+.nav-item.active {
+  background: rgba(226, 183, 20, 0.1);
+  /* Low opacity prompt color */
+  color: var(--primary);
+}
+
+.nav-icon {
+  font-size: 1.2rem;
+}
+
+/* Mini Profile */
+.user-profile-mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-top: 1px solid var(--glass-border);
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.avatar-small {
+  width: 36px;
+  height: 36px;
+  background: var(--surface-hover);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.user-level {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 0;
+  position: relative;
+}
+
+.top-bar {
+  padding: 30px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Sticky top bar? Optional. */
+}
+
+.top-bar h2 {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  /* Subtle Page Title */
+  font-weight: 400;
+}
+
+.btn-icon {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: var(--radius-sm);
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 1.2rem;
+}
+
+.btn-icon:hover {
+  background: var(--surface-hover);
+  color: var(--text-main);
+}
+
+/* Views */
+.view-section {
+  padding: 0 50px 50px 50px;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  animation: fadeIn 0.3s ease;
+}
+
+.view-section.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dashboard */
+.welcome-banner {
+  margin-bottom: 40px;
+}
+
+.welcome-banner h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.welcome-banner span {
+  color: var(--primary);
+}
+
+.welcome-banner p {
+  color: var(--text-muted);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.mode-card {
+  background: var(--bg-sidebar);
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+}
+
+.mode-card:hover {
+  transform: translateY(-4px);
+  background: var(--surface-hover);
+}
+
+.card-icon {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  background: rgba(0, 0, 0, 0.2);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+
+.mode-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.mode-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  flex: 1;
+  line-height: 1.4;
+}
+
+/* Buttons */
+.btn {
+  padding: 10px 24px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: 'Outfit', sans-serif;
+  transition: all 0.2s;
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--bg-dark);
+  /* Contrast text on primary */
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background: var(--surface-hover);
+  color: var(--text-main);
+}
+
+.btn-secondary:hover {
+  background: #56585c;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--text-muted);
+  color: var(--text-muted);
+}
+
+.btn-outline:hover {
+  color: var(--text-main);
+  border-color: var(--text-main);
+}
+
+
+/* Stats Box */
+.stats-overview h3 {
+  margin-bottom: 16px;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.stats-grid-mini {
+  display: flex;
+  gap: 20px;
+}
+
+.stat-box {
+  flex: 1;
+  background: var(--bg-sidebar);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-box .label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.stat-box .value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+
+/* --- TYPING AREA (The Critical Part) --- */
+.practice-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  /* Removed gap, using margins */
+}
+
+/* Top Stats Bar used during test */
+.stats-bar {
+  display: flex;
+  justify-content: space-between;
+  /* Space out WPM, Time, etc */
+  align-items: flex-end;
+  margin-bottom: 20px;
+  padding: 0 10px;
+}
+
+.stat-item {
+  text-align: left;
+}
+
+.stat-item .label {
+  display: block;
+  font-size: 1rem;
+  color: var(--secondary);
+  margin-bottom: 4px;
+}
+
+.stat-item .val {
+  font-size: 3rem;
+  font-weight: 400;
+  color: var(--primary);
+  line-height: 1;
+}
+
+/* Config Bar (Timer selection) */
+.config-bar {
+  display: flex;
+  justify-content: center;
+  /* Center the config like minimalist sites */
+  margin-bottom: 60px;
+  /* Push content down */
+}
+
+.timer-setup {
+  background: var(--bg-sidebar);
+  padding: 8px 16px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.timer-input {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--text-muted);
+  color: var(--primary);
+  width: 50px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.timer-input:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+
+/* EDITOR WRAPPER
+   This wrapper holds both the invisible textarea and the visible code display.
+   They MUST be perfectly aligned.
+*/
+.typing-area-wrapper {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  background: transparent;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--glass-border);
+}
+
+/* Line Numbers */
+.line-numbers {
+  width: 50px;
+  text-align: right;
+  padding: 20px 10px 0 0;
+  /* Top padding must match text area top padding */
+  color: #4a4a4c;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  user-select: none;
+  flex-shrink: 0;
+  overflow: hidden;
+  /* No scroll here, sync via JS if needed, or usually static for simple view */
+}
+
+/* The box containing both overlaid elements */
+.code-content-area {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* --- SPLIT VIEW MODIFIER --- */
+.typing-area-wrapper.split-view .code-content-area {
+  display: flex;
+  flex-direction: column;
+}
+
+/* SHARED Font Styles for Input and Display */
+.code-font-style {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+  /* Break chars if needed, usually code doesn't adjust much */
+  tab-size: 4;
+}
+
+/* 1. Visible Display (The "Code") */
+.text-display {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  /* Top/Sides 20px, Bottom huge to allow overscroll */
+  padding: 20px 20px 50vh 20px;
+  color: var(--secondary);
+  pointer-events: none;
+  overflow: hidden;
+
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: normal;
+  /* Do not break inside words if possible */
+  overflow-wrap: anywhere;
+  /* Break at any point if line is too long, better than break-all */
+  tab-size: 4;
+
+  overflow-y: scroll;
+  /* Force scrollbar space to match textarea */
+}
+
+/* Split Mode Display Adjustment */
+.typing-area-wrapper.split-view .text-display {
+  position: relative;
+  /* Stack it */
+  height: 50%;
+  border-bottom: 1px solid var(--surface-hover);
+  background: var(--bg-sidebar);
+  /* Contrast */
+}
+
+
+/* 2. Input Textarea (Invisible but interactive) */
+.typing-input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  /* Match padding */
+  padding: 20px 20px 50vh 20px;
+
+  background: transparent;
+  color: transparent;
+  /* Invisible in Overlay Mode */
+  caret-color: transparent;
+  /* Hide native caret in Overlay, rely on block cursor */
+
+  border: none;
+  outline: none;
+  resize: none;
+  overflow-y: scroll;
+  overflow-x: auto;
+
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.6rem;
+  font-size: 1.6rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+
+/* Split Mode Input Adjustment */
+.typing-area-wrapper.split-view .typing-input {
+  position: relative;
+  /* Stack it */
+  height: 50%;
+  /* Bottom Half */
+  color: var(--text-main);
+  /* Visible Text */
+  background: transparent;
+  caret-color: var(--primary);
+  /* Show Native Caret in Split Mode */
+}
+
+/* Scrollbar Styling - Apply to both to ensure matching widths */
+.code-content-area *::-webkit-scrollbar {
+  width: 14px;
+  /* Explicit width for both */
+}
+
+.code-content-area *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.code-content-area *::-webkit-scrollbar-thumb {
+  background: var(--surface-hover);
+  border-radius: 5px;
+  border: 4px solid transparent;
+  /* Padding for thumb */
+  background-clip: content-box;
+}
+
+/* Character States */
+.text-display span {
+  transition: all 0.1s;
+  border-radius: 2px;
+  padding: 0 1px;
+  /* Slight highlight padding */
+  margin: 0 -1px;
+  /* Offset padding to keep spacing */
+}
+
+.text-display span.correct {
+  color: #2ecc71;
+  background-color: rgba(46, 204, 113, 0.15);
+  /* Soft Green BG */
+}
+
+.text-display span.incorrect {
+  color: #e74c3c;
+  background-color: rgba(231, 76, 60, 0.2);
+  /* Soft Red BG */
+  text-decoration: underline;
+}
+
+/* Active Cursor Character */
+.text-display span.current {
+  background-color: var(--primary);
+  color: var(--bg-dark);
+  box-shadow: 0 0 0 1px var(--primary);
+  /* Glow */
+  border-radius: 2px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.text-display span.current {
+  background-color: var(--primary);
+  color: var(--bg-dark);
+  /* Inverse text for block cursor */
+  border-radius: 2px;
+}
+
+/* Overlay Message (Press Enter) */
+.overlay-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 10px 20px;
+  border-radius: 8px;
+  color: var(--text-main);
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+/* Progress Bar - Minimalist */
+.progress-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  z-index: 100;
+}
+
+.progress-fill {
+  background: var(--primary);
+  height: 100%;
+  width: 0%;
+  transition: width 0.2s;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  justify-content: center;
+}
+
+
+/* --- Library / Custom Page --- */
+.library-container {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 30px;
+  height: calc(100vh - 150px);
+  /* Fit screen */
+}
+
+.library-setup-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-title {
+  background: var(--bg-sidebar);
+  border: 1px solid var(--surface-hover);
+  color: var(--text-main);
+  padding: 12px;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.custom-text-setup textarea,
+#customTextInput {
+  flex: 1;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--surface-hover);
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  padding: 16px;
+  border-radius: 8px;
+  resize: none;
+}
+
+#customTextInput:focus {
+  border-color: var(--primary);
+  color: var(--text-main);
+  outline: none;
+}
+
+.folder-select {
+  width: 100%;
+  background: var(--bg-sidebar);
+  border: 1px solid var(--surface-hover);
+  color: var(--text-main);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.library-explorer-pane {
+  background: var(--bg-sidebar);
+  border-radius: 12px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.folder-item {
+  margin-bottom: 8px;
+}
+
+.folder-header {
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+}
+
+.folder-header:hover {
+  background: var(--surface-hover);
+  color: var(--text-main);
+}
+
+.file-list {
+  padding-left: 10px;
+  border-left: 2px solid var(--surface-hover);
+  margin-left: 10px;
+  margin-top: 4px;
+  display: none;
+}
+
+.folder-item.open .file-list {
+  display: block;
+}
+
+/* TOAST NOTIFICATIONS */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 9999;
+}
+
+.toast {
+  background: var(--bg-sidebar);
+  border-left: 4px solid var(--primary);
+  padding: 16px 24px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  color: var(--text-main);
+  animation: slideIn 0.3s ease-out forwards;
+  display: flex;
+  align-items: center;
+  min-width: 250px;
+}
+
+.toast.success {
+  border-color: var(--primary);
+}
+
+.toast.error {
+  border-color: var(--error);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* CUSTOM INPUT AREA */
+#customTextInput {
+  width: 100%;
+  height: 300px;
+  background: var(--bg-dark);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  padding: 16px;
+  border-radius: 8px;
+  resize: vertical;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+#customTextInput:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.file-item {
+  padding: 12px 16px;
+  /* Larger hit area */
+  font-size: 1rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-radius: 6px;
+  margin-bottom: 4px;
+  border: 1px solid transparent;
+}
+
+.file-item:hover {
+  color: var(--text-main);
+  background: var(--surface);
+  border-color: var(--surface-hover);
+}
+
+/* File Item Actions */
+.file-actions {
+  opacity: 0.4;
+  /* Visible but dimmed default */
+  transition: opacity 0.2s;
+  display: flex;
+  gap: 8px;
+}
+
+.file-item:hover .file-actions {
+  opacity: 1;
+}
+
+.file-play-btn,
+.file-edit-btn,
+.file-del-btn {
+  font-size: 0.8rem;
+  padding: 6px 12px;
+  /* Larger buttons */
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: transform 0.1s;
+}
+
+.file-play-btn:active,
+.file-edit-btn:active,
+.file-del-btn:active {
+  transform: scale(0.95);
+}
+
+.file-play-btn {
+  background: var(--primary);
+  color: var(--bg-dark);
+}
+
+.file-edit-btn {
+  background: var(--surface-hover);
+  color: var(--text-main);
+}
+
+.file-del-btn {
+  background: rgba(231, 76, 60, 0.2);
+  color: var(--error);
+}
+
+.file-del-btn:hover {
+  background: var(--error);
+  color: white;
+}
+
+/* Levels Grid */
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.level-card {
+  background: var(--bg-sidebar);
+  padding: 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 1px solid var(--surface-hover);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.2s;
+}
+
+.level-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+  background: var(--surface-hover);
+}
+
+.level-card.locked {
+  opacity: 0.5;
+  pointer-events: none;
+  filter: grayscale(1);
+}
+
+.lvl-num {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.lvl-info h4 {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+.lvl-info p {
+  font-size: 0.85rem;
+  color: var(--secondary);
+  margin: 0;
+}
+
+.level-card button {
+  margin-top: auto;
+  padding: 8px 16px;
+  background: var(--surface);
+  border: 1px solid var(--secondary);
+  color: var(--text-main);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.level-card:hover button {
+  background: var(--primary);
+  color: var(--bg-dark);
+  border-color: var(--primary);
+}
+
+/* Results Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: var(--bg-sidebar);
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+  border: 1px solid var(--surface-hover);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.result-row {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.result-card.main .val {
+  font-size: 4rem;
+  color: var(--primary);
+  line-height: 1;
+}
+
+.result-card .lbl {
+  display: block;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.result-card .val {
+  font-size: 2rem;
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Test - Test Your Skills</title>
+    <meta name="description"
+        content="Test your typing speed and accuracy with our professional typing test. Get real-time WPM and accuracy scores.">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">TypeMaster</span>
+            </div>
+
+            <ul class="nav-links">
+                <li class="nav-item active" data-view="dashboard">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-text">Dashboard</span>
+                </li>
+                <li class="nav-item" data-view="english-practice">
+                    <span class="nav-icon">📚</span>
+                    <span class="nav-text">Learn English</span>
+                </li>
+                <li class="nav-item" data-view="typing-practice">
+                    <span class="nav-icon">⌨️</span>
+                    <span class="nav-text">Typing Practice</span>
+                </li>
+                <li class="nav-item" data-view="custom-text">
+                    <span class="nav-icon">✏️</span>
+                    <span class="nav-text">Custom Text</span>
+                </li>
+            </ul>
+
+            <div class="user-profile-mini" id="miniProfile">
+                <div class="avatar-small" id="miniAvatar">👤</div>
+                <div class="user-info">
+                    <span class="user-name" id="miniName">Guest User</span>
+                    <span class="user-level" id="miniLevel">Beginner</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-bar">
+                <h2 id="pageTitle">Dashboard</h2>
+                <div class="profile-actions">
+                    <button id="profileBtn" class="btn-icon">👤</button>
+                </div>
+            </header>
+
+            <!-- VIEW: DASHBOARD -->
+            <section id="dashboard" class="view-section active">
+                <div class="welcome-banner">
+                    <h1>Welcome back, <span id="welcomeName">Guest</span>! 👋</h1>
+                    <p>Ready to improve your skills today?</p>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="mode-card" onclick="navigateTo('english-practice')">
+                        <div class="card-icon">📚</div>
+                        <h3>Learn English</h3>
+                        <p>Master English through structured typing lessons.</p>
+                        <button class="btn btn-sm">Start Learning</button>
+                    </div>
+                    <div class="mode-card" onclick="navigateTo('typing-practice')">
+                        <div class="card-icon">⚡</div>
+                        <h3>Speed Test</h3>
+                        <p>Test your raw typing speed with random texts.</p>
+                        <button class="btn btn-sm">Take Test</button>
+                    </div>
+                    <div class="mode-card" onclick="navigateTo('custom-text')">
+                        <div class="card-icon">✏️</div>
+                        <h3>Custom Text</h3>
+                        <p>Practice with your own content.</p>
+                        <button class="btn btn-sm">Create</button>
+                    </div>
+                </div>
+
+                <div class="stats-overview">
+                    <h3>Your Progress</h3>
+                    <div class="stats-grid-mini">
+                        <div class="stat-box">
+                            <span class="label">Best WPM</span>
+                            <span class="value" id="dashBestWPM">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="label">Tests Taken</span>
+                            <span class="value" id="dashTestsTaken">0</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="label">Avg Accuracy</span>
+                            <span class="value" id="dashAvgAcc">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: ENGLISH PRACTICE -->
+            <section id="english-practice" class="view-section hidden">
+                <div class="level-selector">
+                    <h3>Select Level</h3>
+                    <div class="levels-grid" id="englishLevels">
+                        <!-- Levels injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: TYPING PRACTICE & TEST AREA (Shared) -->
+            <section id="typing-practice" class="view-section hidden">
+                <div class="practice-container">
+                    <!-- Config Bar -->
+                    <div class="config-bar">
+                        <div class="timer-setup">
+                            <label for="timeLimitInput">⏱️ Time Limit (min):</label>
+                            <input type="number" id="timeLimitInput" placeholder="Empty = ∞ check infinite" min="1"
+                                class="timer-input">
+                            <span class="hint-text">(Leave empty for no limit)</span>
+                        </div>
+                        <div class="view-mode-setup">
+                            <label for="viewModeSelect">👁️ View:</label>
+                            <select id="viewModeSelect" class="timer-input" style="width: auto;">
+                                <option value="overlay">Overlay (Code Style)</option>
+                                <option value="split">Split (Traditional)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <span class="label">Time</span>
+                            <span class="val" id="timer">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">WPM</span>
+                            <span class="val" id="wpm">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Acc</span>
+                            <span class="val" id="accuracy">100</span>%
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Errors</span>
+                            <span class="val" id="errors">0</span>
+                        </div>
+                    </div>
+
+                    <div class="progress-line">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+
+                    <div class="typing-area-wrapper code-editor-style">
+                        <div class="line-numbers" id="lineNumbers">
+                            <!-- JS Generated -->
+                            1
+                        </div>
+                        <div class="code-content-area">
+                            <div class="text-display" id="textDisplay"></div>
+                            <textarea id="userInput" class="typing-input" placeholder="Start typing here..."
+                                disabled></textarea>
+                            <div class="overlay-message" id="overlayMessage">Press Enter to Start</div>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button id="startBtn" class="btn btn-primary">Start Test</button>
+                        <button id="resetBtn" class="btn btn-secondary">Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: CUSTOM TEXT / LIBRARY -->
+            <section id="custom-text" class="view-section hidden">
+                <div class="library-container">
+                    <div class="library-setup-pane">
+                        <h3>📝 New Practice File</h3>
+                        <input type="text" id="customFileName" placeholder="File Name (e.g. loops.js)"
+                            class="input-title">
+                        <textarea id="customTextInput" placeholder="Paste your code here..."></textarea>
+
+                        <div class="save-actions">
+                            <select id="folderSelect" class="folder-select">
+                                <option value="">Select Lesson Folder...</option>
+                                <!-- Injected -->
+                            </select>
+                            <button id="createFolderBtn" class="btn btn-sm btn-outline">+ New Folder</button>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button id="startCustomBtn" class="btn btn-primary">Practice Now</button>
+                            <button id="saveFileBtn" class="btn btn-secondary">Save to Library</button>
+                        </div>
+                    </div>
+
+                    <div class="library-explorer-pane">
+                        <h3>📚 My Library</h3>
+                        <div id="libraryExplorer" class="library-explorer">
+                            <div class="loading-spinner">Loading Library...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: PROFILE -->
+            <section id="profile" class="view-section hidden">
+                <div class="profile-header">
+                    <div class="profile-avatar-large" id="profileAvatarDisplay">👤</div>
+                    <div class="profile-edit">
+                        <input type="text" id="profileNameInput" placeholder="Enter your name">
+                        <button id="saveProfileBtn" class="btn btn-primary">Save Profile</button>
+                    </div>
+                </div>
+
+                <div class="dp-selector">
+                    <h4>Choose Avatar</h4>
+                    <div class="emoji-grid" id="avatarGrid">
+                        <!-- Emojis js generated -->
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Results Modal (Hidden by default) -->
+    <div id="resultsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎉 Test Complete!</h2>
+            </div>
+            <div class="modal-body">
+                <div class="result-row">
+                    <div class="result-card main">
+                        <span class="lbl">WPM</span>
+                        <span class="val" id="finalWPM">0</span>
+                    </div>
+                    <div class="result-card">
+                        <span class="lbl">Accuracy</span>
+                        <span class="val" id="finalAccuracy">0%</span>
+                    </div>
+                </div>
+                <div class="performance-msg" id="performanceRating"></div>
+            </div>
+            <div class="modal-footer">
+                <button id="tryAgainBtn" class="btn btn-primary">Try Again</button>
+                <button id="homeBtn" class="btn btn-secondary">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
