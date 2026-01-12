@@ -40,6 +40,22 @@ If you want to add typewriter sounds:
     *   The `state` object is global (exposed). You can see `state.app.currentText`, `state.app.errors`, etc.
 *   **Visual Debugging**: If the cursor looks misaligned, add `background: red; opacity: 0.5;` to the `#userInput` style in Chrome DevTools. You'll see if the invisible text box is drifting away from the visible text.
 
+## 🌳 Git Workflow
+
+We follow a simple but strict branching strategy to keep `main` stable.
+
+1.  **`dev` (The Work Zone)**:
+    *   This is the active development branch. All new features, bug fixes, and experiments happen here.
+    *   Think of it as the "Nightly Build". It might break, but it has the latest cool stuff.
+    *   **Rule**: Always check out `dev` before starting work (`git checkout dev`).
+
+2.  **`main` (The Holy Grail)**:
+    *   This branch is **Production Ready**. It only contains code that has been verified on `dev`.
+    *   We **DO NOT** commit directly to `main`.
+    *   **Rule**: Changes flow from `dev` -> `main` only when they are perfect.
+
+---
+
 ## 📝 Common Tasks
 
 ### Adding a new Navigation Tab
