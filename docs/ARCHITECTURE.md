@@ -74,3 +74,4 @@ A lightweight Express app.
 2.  **Transmission**: `script.js` gathers the data and sends a `POST` request to `server.js`.
 3.  **Persistence**: `server.js` validates the input and runs an `INSERT` SQL query into the `files` table in SQLite.
 4.  **Retrieval**: Next time you load the app, `fetchFolders()` builds the tree, and clicking a folder calls `fetchFiles()` to pull that data back from SQLite.
+

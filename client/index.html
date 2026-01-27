@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LogicType - Master Code & Language</title>
     <meta name="description" content="Master English, Algorithms, and Code syntax through immersive typing practice.">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -48,20 +48,53 @@
 
         <!-- Main Content Area -->
         <main class="main-content">
-            <!-- Top Header -->
+            <!-- TOP BAR (Now context sensitive) -->
             <header class="top-bar">
                 <div class="header-left" style="display: flex; align-items: center; gap: 15px;">
-                    <button id="topLeftBackBtn" class="btn-icon hidden" title="Back to Hub"
+                    <button id="topLeftBackBtn" class="btn-icon hidden" title="Back"
                         style="font-size: 1.2rem;">⬅</button>
-                    <h2 id="pageTitle">Dashboard</h2>
+                    <h2 id="pageTitle">LogicType</h2>
                 </div>
-                <div class="profile-actions">
-                    <button id="profileBtn" class="btn-icon">👤</button>
+                <!-- Auth Actions (Login/Signup/Profile) -->
+                <div class="profile-actions" id="authActions">
+                    <!-- Injected by simple logic based on user state -->
+                    <button id="authLoginBtn" class="btn btn-sm btn-outline">Log In</button>
+                    <button id="authSignupBtn" class="btn btn-sm btn-primary">Sign Up</button>
                 </div>
             </header>
 
-            <!-- VIEW: DASHBOARD -->
-            <section id="dashboard" class="view-section active">
+            <!-- VIEW: LANDING PAGE (New Default) -->
+            <section id="landing-page" class="view-section active">
+                <div class="landing-hero">
+                    <div class="hero-content">
+                        <h1 class="hero-title">Master the Art of <span class="highlight">Logic</span></h1>
+                        <p class="hero-subtitle">The professional typing tutor designed for developers and writers.
+                            Analyze your speed, accuracy, and logic flow.</p>
+                        <div class="hero-cta">
+                            <button class="btn btn-primary btn-lg" onclick="showSignup()">Get Started Free</button>
+                            <button class="btn btn-outline btn-lg"
+                                onclick="navigateTo('typing-practice'); state.user.name='Guest'">Guest Mode</button>
+                        </div>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-card glass">
+                            <h3>🚀 Speed</h3>
+                            <p>Real-time WPM Analysis</p>
+                        </div>
+                        <div class="stat-card glass">
+                            <h3>🎯 Accuracy</h3>
+                            <p>Detailed Error Heatmaps</p>
+                        </div>
+                        <div class="stat-card glass">
+                            <h3>💻 Code</h3>
+                            <p>Syntax highlighting drills</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: DASHBOARD (Authenticated) -->
+            <section id="dashboard" class="view-section hidden">
                 <div class="welcome-banner">
                     <h1>Welcome back, <span id="welcomeName">Guest</span>! 👋</h1>
                     <p>Ready to improve your skills today?</p>
@@ -105,6 +138,22 @@
                         </div>
                     </div>
                 </div>
+            </section>
+
+            <!-- VIEW: ADMIN DASHBOARD (New) -->
+            <section id="admin-dashboard" class="view-section hidden">
+                <h2>👑 Admin Console</h2>
+                <div class="admin-grid">
+                    <div class="stat-box">
+                        <span class="label">Total Users</span>
+                        <span class="value" id="adminUserCount">-</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="label">System Status</span>
+                        <span class="value" style="color: var(--success)">Operational</span>
+                    </div>
+                </div>
+                <!-- More admin tools here -->
             </section>
 
             <!-- VIEW: ENGLISH PRACTICE -->
@@ -238,6 +287,7 @@
                         <input type="text" id="profileNameInput" placeholder="Enter your name">
                         <button id="saveProfileBtn" class="btn btn-primary">Save Profile</button>
                     </div>
+                    <button id="logoutBtn" class="btn btn-secondary" style="margin-left:auto">Log Out</button>
                 </div>
 
                 <div class="dp-selector">
@@ -249,6 +299,75 @@
             </section>
 
         </main>
+    </div>
+
+    <!-- Virtual Keyboard (Hidden by default, shown in typing-practice) -->
+    <div id="virtualKeyboard" class="virtual-keyboard hidden">
+        <!-- Rows injected by JS for full control, or static? Static is easier for structure -->
+        <div class="keyboard-row">
+            <div class="key" data-key="`">`</div>
+            <div class="key" data-key="1">1</div>
+            <div class="key" data-key="2">2</div>
+            <div class="key" data-key="3">3</div>
+            <div class="key" data-key="4">4</div>
+            <div class="key" data-key="5">5</div>
+            <div class="key" data-key="6">6</div>
+            <div class="key" data-key="7">7</div>
+            <div class="key" data-key="8">8</div>
+            <div class="key" data-key="9">9</div>
+            <div class="key" data-key="0">0</div>
+            <div class="key" data-key="-">-</div>
+            <div class="key" data-key="=">=</div>
+            <div class="key wide" data-key="Backspace">⌫</div>
+        </div>
+        <div class="keyboard-row">
+            <div class="key wide" data-key="Tab">Tab</div>
+            <div class="key" data-key="q">Q</div>
+            <div class="key" data-key="w">W</div>
+            <div class="key" data-key="e">E</div>
+            <div class="key" data-key="r">R</div>
+            <div class="key" data-key="t">T</div>
+            <div class="key" data-key="y">Y</div>
+            <div class="key" data-key="u">U</div>
+            <div class="key" data-key="i">I</div>
+            <div class="key" data-key="o">O</div>
+            <div class="key" data-key="p">P</div>
+            <div class="key" data-key="[">[</div>
+            <div class="key" data-key="]">]</div>
+            <div class="key wide" data-key="\">\\</div>
+        </div>
+        <div class="keyboard-row">
+            <div class="key extra-wide" data-key="CapsLock">Caps</div>
+            <div class="key" data-key="a">A</div>
+            <div class="key" data-key="s">S</div>
+            <div class="key" data-key="d">D</div>
+            <div class="key" data-key="f">F</div>
+            <div class="key" data-key="g">G</div>
+            <div class="key" data-key="h">H</div>
+            <div class="key" data-key="j">J</div>
+            <div class="key" data-key="k">K</div>
+            <div class="key" data-key="l">L</div>
+            <div class="key" data-key=";">;</div>
+            <div class="key" data-key="'">'</div>
+            <div class="key extra-wide" data-key="Enter">Enter</div>
+        </div>
+        <div class="keyboard-row">
+            <div class="key extra-wide" data-key="Shift">Shift</div>
+            <div class="key" data-key="z">Z</div>
+            <div class="key" data-key="x">X</div>
+            <div class="key" data-key="c">C</div>
+            <div class="key" data-key="v">V</div>
+            <div class="key" data-key="b">B</div>
+            <div class="key" data-key="n">N</div>
+            <div class="key" data-key="m">M</div>
+            <div class="key" data-key=",">,</div>
+            <div class="key" data-key=".">.</div>
+            <div class="key" data-key="/">/</div>
+            <div class="key extra-wide" data-key="Shift">Shift</div>
+        </div>
+        <div class="keyboard-row">
+            <div class="key space" data-key=" ">Space</div>
+        </div>
     </div>
 
     <!-- Results Modal (Hidden by default) -->
@@ -272,12 +391,41 @@
             </div>
             <div class="modal-footer">
                 <button id="tryAgainBtn" class="btn btn-primary">Try Again</button>
+                <button id="nextLessonBtn" class="btn btn-primary hidden">Next Lesson ➡</button>
                 <button id="homeBtn" class="btn btn-secondary">Back to Home</button>
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+
+    <!-- Auth Modal (Login/Signup) -->
+    <div id="authModal" class="modal hidden">
+        <div class="modal-content" style="max-width: 400px;">
+            <div class="modal-header">
+                <h2 id="authTitle">Log In</h2>
+            </div>
+            <div class="modal-body">
+                <div class="auth-form">
+                    <input type="text" id="authName" placeholder="Full Name" class="hidden">
+                    <input type="email" id="authEmail" placeholder="Email Address">
+                    <input type="password" id="authPass" placeholder="Password">
+                    <button class="btn btn-primary full-width" id="authSubmitBtn">Log In</button>
+
+                    <div class="divider"><span>OR</span></div>
+
+                    <button class="btn btn-outline full-width google-btn">
+                        <span style="margin-right:8px">G</span> Continue with Google
+                    </button>
+                </div>
+                <p class="auth-switch">Don't have an account? <a href="#" id="authSwitchLink">Sign Up</a></p>
+            </div>
+            <div class="modal-footer">
+                <button id="authCloseBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String?  // Nullable if Google Auth only
+  name      String?
+  avatar    String?
+  attempts  Attempt[]
+  createdAt DateTime @default(now())
+}
+
+model Lesson {
+  id          String @id @default(uuid())
+  title       String
+  content     String
+  slug        String @unique
+  pro_required Boolean @default(false)
+  attempts    Attempt[]
+}
+
+model Attempt {
+  id        String   @id @default(uuid())
+  userId    String
+  lessonId  String
+  wpm       Int
+  accuracy  Int
+  duration  Int      // Seconds
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  lesson    Lesson   @relation(fields: [lessonId], references: [id])
+}
